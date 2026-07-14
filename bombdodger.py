@@ -23,11 +23,11 @@ def create_bombfield(bombfield):
                 rowList.append(0)
                 squaresToClear = squaresToClear + 1
         bombfield.append(rowList)
-    printfield(bombfield)
+    #printfield(bombfield)
 
 def printfield(bombfield):
     for rowList in bombfield:
-        pass  # print(rowList)
+        print(rowList)
 
 def layout_window(window):
     for rowNumber, rowList in enumerate(bombfield):
