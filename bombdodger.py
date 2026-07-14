@@ -27,7 +27,7 @@ def create_bombfield(bombfield):
 
 def printfield(bombfield):
     for rowList in bombfield:
-        print(rowList)
+        pass  # print(rowList)
 
 def layout_window(window):
     for rowNumber, rowList in enumerate(bombfield):
