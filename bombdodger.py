@@ -10,20 +10,21 @@ def play_bombdodger():
     window = tkinter.Tk()
     layout_window(window)
     window.mainloop()
+
 bombfield = []
 
 def create_bombfield(bombfield):
     global squaresToClear
-    for row in range(1,10):
+    for row in range(0,10):
         rowList = []
-        for column in range(1,10):
-            if random.randint(1,100) < 20:
+        for column in range(0,10):
+            if random.randint(1,100) < 20: # randomly with 1/5 chance 
                 rowList.append(1)
-            else:
+            else: # the other 4/5 chances
                 rowList.append(0)
                 squaresToClear = squaresToClear + 1
         bombfield.append(rowList)
-    #printfield(bombfield)
+##    printfield(bombfield)
 
 def printfield(bombfield):
     for rowList in bombfield:
@@ -39,7 +40,64 @@ def layout_window(window):
             else:
                 square = tkinter.Label(window, text = "    ", bg = "green")
             square.grid(row = rowNumber, column = columnNumber)
+            square.bind("<Button-1>", on_click)
+
+
+def on_click(event):
+    global score
+    global gameOver
+    global squaresToClear
+    square = event.widget
+    row = int(square.grid_info()["row"])
+    column = int(square.grid_info()["column"])
+    currentText = square.cget("text")
+    if gameOver == False:
+        if bombfield[row][column] == 1:
+            gameOver = True
+            square.config(bg = "red")
+            print("Game Over! You hit a bomb!")
+            print("Your score was", score)
+            
+        elif currentText == "    ":
+            square.config(bg = "brown")
+            totalBombs = 0
+            print(f"{row=}, {column=}")
+            print(f"{len(bombfield)=}")
+            if row < 9:
+                if bombfield[row+1][column] == 1:
+                    totalBombs = totalBombs + 1
+            if row > 0:
+                if bombfield[row-1][column] == 1:
+                    totalBombs = totalBombs + 1
+            if column > 0:
+                if bombfield[row][column-1] == 1:
+                    totalBombs = totalBombs + 1
+            if column < 9:
+                if bombfield[row][column+1] ==1:
+                    totalBombs = totalBombs + 1
+            if row > 0 and column > 0:
+                if bombfield[row-1][column-1] == 1:
+                    totalBombs = totalBombs + 1
+            if row < 9 and column > 0:
+                if bombfield[row+1][column-1] == 1:
+                    totalBombs = totalBombs + 1
+            if row > 0 and column < 9:
+                if bombfield[row-1][column+1] == 1:
+                    totalBombs = totalBombs + 1
+            if row < 9 and column < 9:
+                if bombfield[row+1][column+1] == 1:
+                    totalBombs = totalBombs + 1
+
+            square.config(text = " " + str(totalBombs) + " ")
+            squaresToClear = squaresToClear - 1
+            score = score + 1
+            if squaresToClear == 0:
+                gameOver = True
+                print("Well done! You found all the safe squares!")
+                print("Your score was", score)
 
 play_bombdodger()
+            
+
 
 
